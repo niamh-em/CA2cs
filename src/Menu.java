@@ -1,29 +1,54 @@
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+// imports gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+import java.util.Base64;
 
 public class Menu {
     public static void main (String [] args) throws FileNotFoundException {
         // shift cipher
         boolean stop = false;
-        while(!stop) {
-            printMenuOptions();
-            int choice = userIntInput();
-            switch(choice){
-                case 1:
-                    System.out.println("You chose Option 1 - Encrypt File");
-                    break;
-                case 2:
-                    System.out.println("You chose Option 2 - Decrypt File");
-                    break;
-                case 3:
-                    System.out.println("You chose Option 3 - Exit");
-                    stop = true;
-                    break;
-                default:
-                    System.out.println("The option you entered was not valid, please try again.");
-                    break;
-            }
+//        while(!stop) {
+//            printMenuOptions();
+//            int choice = userIntInput();
+//            switch(choice){
+//                case 1:
+//                    System.out.println("You chose Option 1 - Encrypt File");
+//                    break;
+//                case 2:
+//                    System.out.println("You chose Option 2 - Decrypt File");
+//                    break;
+//                case 3:
+//                    System.out.println("You chose Option 3 - Exit");
+//                    stop = true;
+//                    break;
+//                default:
+//                    System.out.println("The option you entered was not valid, please try again.");
+//                    break;
+//            }
+//        }
+
+        try {
+            SecretKey key = generateKey();
+            String originalText = "Hello, AES Encryption!";
+            System.out.println("Original Text: "+originalText);
+
+            String encryptedText = encrypt(originalText, key);
+            System.out.println("Encrypted Text: "+encryptedText);
+
+            String decryptedText = decrypt(encryptedText, key);
+            System.out.println("Decrypted Text: "+decryptedText);
+
+            String previous = "9OfCFYWcZK06nW8mXtsJ595YNVOjtyQptF8tdBjcivU=";
+            System.out.println("Is it the same? "+ previous.equals(encryptedText));
         }
+        catch (Exception e){
+            e.printStackTrace();
+        }
+
     }
 
     public static void printMenuOptions(){
@@ -50,4 +75,26 @@ public class Menu {
         return choice;
     }
 
+    // initial code gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
+    public static SecretKey generateKey() throws Exception {
+        KeyGenerator keyGen = KeyGenerator.getInstance("AES");
+        keyGen.init(128);
+        return keyGen.generateKey();
+    }
+
+    // initial code gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
+    public static String encrypt(String plaintext, SecretKey key) throws Exception{
+        Cipher cipher = Cipher.getInstance("AES");
+        cipher.init(Cipher.ENCRYPT_MODE, key);
+        byte[] encryptedBytes = cipher.doFinal(plaintext.getBytes());
+        return Base64.getEncoder().encodeToString(encryptedBytes);
+    }
+
+    // initial code gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
+    public static String decrypt(String ciphertext, SecretKey key) throws Exception{
+        Cipher cipher = Cipher.getInstance("AES");
+        cipher.init(Cipher.DECRYPT_MODE, key);
+        byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(ciphertext));
+        return new String(decryptedBytes);
+    }
 }
