@@ -1,5 +1,6 @@
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
 // initial imports gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
 import javax.crypto.Cipher;
@@ -15,7 +16,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class Menu {
-    public static void main (String [] args) throws FileNotFoundException {
+    public static void main (String [] args) throws Exception {
         // shift cipher
         boolean stop = false;
         while(!stop) {
@@ -29,7 +30,9 @@ public class Menu {
                     // TODO: encrypt file as a method here
                     // TODO: print SecretKey
                     // TODO: decide if i want to just print the encryption or write it to a file, bc like write is better surely? (for decryption purposes?)
-                    showEncryption("sample_file.txt");
+                    SecretKey encryptKey = generateKey();
+                    System.out.println("Secret Key: "+convertSecretKeyToString(encryptKey));
+                    showEncryption("sample_file.txt", encryptKey);
                     break;
                 case 2:
                     System.out.println("You chose Option 2 - Decrypt File");
@@ -97,16 +100,15 @@ public class Menu {
     }
 
     // printing for now
-    public static void showEncryption(String filename){
+    public static void showEncryption(String filename, SecretKey thisKey){
         // () beside the try: https://www.w3schools.com/java/java_try_catch_resources.asp
         // to have the file closed by java automatically when the block finishes, even if an error occurs
         // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
         try(BufferedReader br = new BufferedReader(new FileReader(filename))){
             String line;
-            SecretKey testKey = generateKey();
             while ((line = br.readLine()) != null){
                 System.out.println(line);
-                String ciphertext = encrypt(line, testKey);
+                String ciphertext = encrypt(line, thisKey);
                 System.out.println(ciphertext);
             }
         }
@@ -118,5 +120,19 @@ public class Menu {
             // parent class of the exceptions that can happen while a program runs, often because of a mistake in the code
             throw new RuntimeException("Something went wrong: "+e);
         }
+    }
+
+    // secret key to string code from: https://www.baeldung.com/java-secret-key-to-string
+    public static String convertSecretKeyToString(SecretKey secretKey) throws NoSuchAlgorithmException {
+        byte[] rawData = secretKey.getEncoded();
+        String encodedKey = Base64.getEncoder().encodeToString(rawData);
+        return encodedKey;
+    }
+
+    // string to secret key code from: https://www.baeldung.com/java-secret-key-to-string
+    public static SecretKey convertStringToSecretKey(String encodedKey) {
+        byte[] decodedKey = Base64.getDecoder().decode(encodedKey);
+        SecretKey originalKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "AES");
+        return originalKey;
     }
 }
