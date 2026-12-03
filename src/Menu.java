@@ -1,5 +1,3 @@
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
 // initial imports gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
@@ -27,12 +25,10 @@ public class Menu {
                 case 1:
                     System.out.println("You chose Option 1 - Encrypt File");
                     // TODO: enter filename
-                    // TODO: encrypt file as a method here
-                    // TODO: print SecretKey
                     // TODO: decide if i want to just print the encryption or write it to a file, bc like write is better surely? (for decryption purposes?)
                     SecretKey encryptKey = generateKey();
                     System.out.println("Secret Key: "+convertSecretKeyToString(encryptKey));
-                    showEncryption("sample_file.txt", encryptKey);
+                    printEncryption("sample_file.txt", encryptKey);
                     break;
                 case 2:
                     System.out.println("You chose Option 2 - Decrypt File");
@@ -100,14 +96,13 @@ public class Menu {
     }
 
     // printing for now
-    public static void showEncryption(String filename, SecretKey thisKey){
+    public static void printEncryption(String filename, SecretKey thisKey){
         // () beside the try: https://www.w3schools.com/java/java_try_catch_resources.asp
         // to have the file closed by java automatically when the block finishes, even if an error occurs
         // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
         try(BufferedReader br = new BufferedReader(new FileReader(filename))){
             String line;
             while ((line = br.readLine()) != null){
-                System.out.println(line);
                 String ciphertext = encrypt(line, thisKey);
                 System.out.println(ciphertext);
             }
