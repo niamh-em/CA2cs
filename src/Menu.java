@@ -18,17 +18,17 @@ public class Menu {
         // shift cipher
         boolean stop = false;
         while(!stop) {
-            printMenuOptions();
-            int choice = userIntInput();
+            int choice = userIntInput("CA Menu \n1. Encrypt File \n2. Decrypt File \n3.Exit \nEnter your choice: ");
             // TODO: how to work with the different key and block sizes
             switch(choice){
                 case 1:
                     System.out.println("You chose Option 1 - Encrypt File");
                     // TODO: enter filename
                     // TODO: decide if i want to just print the encryption or write it to a file, bc like write is better surely? (for decryption purposes?)
+                    String filename = userFileInput("Enter filename: ");
                     SecretKey encryptKey = generateKey();
                     System.out.println("Secret Key: "+convertSecretKeyToString(encryptKey));
-                    printEncryption("sample_file.txt", encryptKey);
+                    printEncryption(filename, encryptKey);
                     break;
                 case 2:
                     System.out.println("You chose Option 2 - Decrypt File");
@@ -45,23 +45,15 @@ public class Menu {
                     break;
             }
         }
-        String test = userFileInput("Enter filename: ");
-    }
-
-    public static void printMenuOptions(){
-        System.out.println("CA Menu");
-        System.out.println("1. Encrypt File");
-        System.out.println("2. Decrypt File");
-        System.out.println("3. Exit");
-        System.out.println("Enter your choice");
     }
 
     // checking if the user inputted an integer or not, and waiting until they enter an integer properly
-    public static int userIntInput(){
+    public static int userIntInput(String message){
         boolean correctInputType = false;
         int choice = 0;
         while(!correctInputType){
             Scanner keyboard = new Scanner(System.in);
+            System.out.println(message);
             try {
                 choice = keyboard.nextInt();
                 correctInputType = true;
