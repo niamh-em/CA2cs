@@ -23,7 +23,6 @@ public class Menu {
             switch(choice){
                 case 1:
                     System.out.println("You chose Option 1 - Encrypt File");
-                    // TODO: enter filename
                     // TODO: decide if i want to just print the encryption or write it to a file, bc like write is better surely? (for decryption purposes?)
                     String filename = userFileInput("Enter filename: ");
                     SecretKey encryptKey = generateKey();
