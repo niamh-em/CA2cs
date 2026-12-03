@@ -1,6 +1,6 @@
 import java.io.FileNotFoundException;
 import java.util.Scanner;
-// imports gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
+// initial imports gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
