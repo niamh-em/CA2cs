@@ -42,12 +42,20 @@ public class Menu {
         // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
         try(BufferedReader br = new BufferedReader(new FileReader("sample_file.txt"))){
             String line;
+            SecretKey testKey = generateKey();
             while ((line = br.readLine()) != null){
                 System.out.println(line);
+                String ciphertext = encrypt(line, testKey);
+                System.out.println(ciphertext);
             }
         }
         catch(IOException e){
             System.out.println("Error while reading file");
+        }
+        catch (Exception e) {
+            // https://www.w3schools.com/java/ref_errors_runtimeexception.asp
+            // parent class of the exceptions that can happen while a program runs, often because of a mistake in the code
+            throw new RuntimeException("Something went wrong: "+e);
         }
 
         try {
