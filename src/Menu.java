@@ -45,6 +45,7 @@ public class Menu {
                     break;
             }
         }
+        String test = userFileInput("Enter filename: ");
     }
 
     public static void printMenuOptions(){
@@ -129,5 +130,47 @@ public class Menu {
         byte[] decodedKey = Base64.getDecoder().decode(encodedKey);
         SecretKey originalKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "AES");
         return originalKey;
+    }
+
+    public static String userFileInput(String message){
+        boolean correctInputType = false;
+        String filename = "";
+        while(!correctInputType){
+            Scanner keyboard = new Scanner(System.in);
+            System.out.println(message);
+            try {
+                filename = keyboard.nextLine();
+                System.out.println("Valid String");
+                // then error checking if it is a usable file name
+                // regex gotten from: https://stackoverflow.com/questions/38100140/regex-for-txt
+                String fileRegex = ".+\\.txt";
+                if (filename.matches(fileRegex)){
+                    System.out.println("Passed the regex");
+                    // then error checking again to see if it's a file we have
+                    try(BufferedReader br = new BufferedReader(new FileReader(filename))){
+                        System.out.println("File was found");
+                        String line;
+                        // then error checking again again to make sure the file isn't blank
+                        if ((line = br.readLine()) != null){
+                            System.out.println("File was not empty");
+                            correctInputType = true;
+                        }
+                        else {
+                            System.out.println("File was empty");
+                        }
+                    }
+                    catch(IOException e){
+                        System.out.println("Error while reading the file");
+                    }
+                }
+                else {
+                    System.out.println("Please enter the name of a txt file");
+                }
+            }
+            catch(Exception e){
+                System.out.println("The filename you entered was not valid, please enter a txt filename");
+            }
+        }
+        return filename;
     }
 }
