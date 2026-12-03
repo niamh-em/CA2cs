@@ -18,64 +18,34 @@ public class Menu {
     public static void main (String [] args) throws FileNotFoundException {
         // shift cipher
         boolean stop = false;
-//        while(!stop) {
-//            printMenuOptions();
-//            int choice = userIntInput();
-//            switch(choice){
-//                case 1:
-//                    System.out.println("You chose Option 1 - Encrypt File");
-//                    break;
-//                case 2:
-//                    System.out.println("You chose Option 2 - Decrypt File");
-//                    break;
-//                case 3:
-//                    System.out.println("You chose Option 3 - Exit");
-//                    stop = true;
-//                    break;
-//                default:
-//                    System.out.println("The option you entered was not valid, please try again.");
-//                    break;
-//            }
-//        }
-        // () by the try: https://www.w3schools.com/java/java_try_catch_resources.asp
-        // to have the file closed by java automatically when the block finishes, even if an error occurs
-        // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
-        try(BufferedReader br = new BufferedReader(new FileReader("sample_file.txt"))){
-            String line;
-            SecretKey testKey = generateKey();
-            while ((line = br.readLine()) != null){
-                System.out.println(line);
-                String ciphertext = encrypt(line, testKey);
-                System.out.println(ciphertext);
+        while(!stop) {
+            printMenuOptions();
+            int choice = userIntInput();
+            // TODO: how to work with the different key and block sizes
+            switch(choice){
+                case 1:
+                    System.out.println("You chose Option 1 - Encrypt File");
+                    // TODO: enter filename
+                    // TODO: encrypt file as a method here
+                    // TODO: print SecretKey
+                    // TODO: decide if i want to just print the encryption or write it to a file, bc like write is better surely? (for decryption purposes?)
+                    showEncryption("sample_file.txt");
+                    break;
+                case 2:
+                    System.out.println("You chose Option 2 - Decrypt File");
+                    // TODO: enter filename
+                    // TODO: enter SecretKey
+                    // TODO: decrypt file
+                    break;
+                case 3:
+                    System.out.println("You chose Option 3 - Exit");
+                    stop = true;
+                    break;
+                default:
+                    System.out.println("The option you entered was not valid, please try again.");
+                    break;
             }
         }
-        catch(IOException e){
-            System.out.println("Error while reading file");
-        }
-        catch (Exception e) {
-            // https://www.w3schools.com/java/ref_errors_runtimeexception.asp
-            // parent class of the exceptions that can happen while a program runs, often because of a mistake in the code
-            throw new RuntimeException("Something went wrong: "+e);
-        }
-
-        try {
-            SecretKey key = generateKey();
-            String originalText = "Hello, AES Encryption!";
-            System.out.println("Original Text: "+originalText);
-
-            String encryptedText = encrypt(originalText, key);
-            System.out.println("Encrypted Text: "+encryptedText);
-
-            String decryptedText = decrypt(encryptedText, key);
-            System.out.println("Decrypted Text: "+decryptedText);
-
-            String previous = "9OfCFYWcZK06nW8mXtsJ595YNVOjtyQptF8tdBjcivU=";
-            System.out.println("Is it the same? "+ previous.equals(encryptedText));
-        }
-        catch (Exception e){
-            e.printStackTrace();
-        }
-
     }
 
     public static void printMenuOptions(){
@@ -86,6 +56,7 @@ public class Menu {
         System.out.println("Enter your choice");
     }
 
+    // checking if the user inputted an integer or not, and waiting until they enter an integer properly
     public static int userIntInput(){
         boolean correctInputType = false;
         int choice = 0;
@@ -123,5 +94,29 @@ public class Menu {
         cipher.init(Cipher.DECRYPT_MODE, key);
         byte[] decryptedBytes = cipher.doFinal(Base64.getDecoder().decode(ciphertext));
         return new String(decryptedBytes);
+    }
+
+    // printing for now
+    public static void showEncryption(String filename){
+        // () beside the try: https://www.w3schools.com/java/java_try_catch_resources.asp
+        // to have the file closed by java automatically when the block finishes, even if an error occurs
+        // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
+        try(BufferedReader br = new BufferedReader(new FileReader(filename))){
+            String line;
+            SecretKey testKey = generateKey();
+            while ((line = br.readLine()) != null){
+                System.out.println(line);
+                String ciphertext = encrypt(line, testKey);
+                System.out.println(ciphertext);
+            }
+        }
+        catch(IOException e){
+            System.out.println("Error while reading file");
+        }
+        catch (Exception e) {
+            // https://www.w3schools.com/java/ref_errors_runtimeexception.asp
+            // parent class of the exceptions that can happen while a program runs, often because of a mistake in the code
+            throw new RuntimeException("Something went wrong: "+e);
+        }
     }
 }
