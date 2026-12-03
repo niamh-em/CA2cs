@@ -1,4 +1,5 @@
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.util.Scanner;
 // initial imports gotten from: https://www.youtube.com/watch?v=t1WqZ75VCA8&t=197s
 import javax.crypto.Cipher;
@@ -6,6 +7,12 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
+// initial imports gotten from: https://www.w3schools.com/java/java_bufferedreader.asp
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Menu {
     public static void main (String [] args) throws FileNotFoundException {
@@ -30,6 +37,18 @@ public class Menu {
 //                    break;
 //            }
 //        }
+        // () by the try: https://www.w3schools.com/java/java_try_catch_resources.asp
+        // to have the file closed by java automatically when the block finishes, even if an error occurs
+        // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
+        try(BufferedReader br = new BufferedReader(new FileReader("sample_file.txt"))){
+            String line;
+            while ((line = br.readLine()) != null){
+                System.out.println(line);
+            }
+        }
+        catch(IOException e){
+            System.out.println("Error while reading file");
+        }
 
         try {
             SecretKey key = generateKey();
