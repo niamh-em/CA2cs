@@ -13,6 +13,8 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
+// secret key for the decrypt file -> G4XnLJGzTNhj2uiPzSQNPg==
+
 public class Menu {
     public static void main (String [] args) throws Exception {
         // shift cipher
@@ -24,14 +26,14 @@ public class Menu {
                 case 1:
                     System.out.println("You chose Option 1 - Encrypt File");
                     // TODO: decide if i want to just print the encryption or write it to a file, bc like write is better surely? (for decryption purposes?)
-                    String filename = userFileInput("Enter filename: ");
+                    String encryptFilename = userFileInput("Enter filename: ");
                     SecretKey encryptKey = generateKey();
                     System.out.println("Secret Key: "+convertSecretKeyToString(encryptKey));
-                    printEncryption(filename, encryptKey);
+                    printEncryption(encryptFilename, encryptKey);
                     break;
                 case 2:
                     System.out.println("You chose Option 2 - Decrypt File");
-                    // TODO: enter filename
+                    String decryptFilename = userFileInput("Enter filename: ");
                     // TODO: enter SecretKey
                     // TODO: decrypt file
                     break;
@@ -112,15 +114,13 @@ public class Menu {
     // secret key to string code from: https://www.baeldung.com/java-secret-key-to-string
     public static String convertSecretKeyToString(SecretKey secretKey) throws NoSuchAlgorithmException {
         byte[] rawData = secretKey.getEncoded();
-        String encodedKey = Base64.getEncoder().encodeToString(rawData);
-        return encodedKey;
+        return Base64.getEncoder().encodeToString(rawData);
     }
 
     // string to secret key code from: https://www.baeldung.com/java-secret-key-to-string
     public static SecretKey convertStringToSecretKey(String encodedKey) {
         byte[] decodedKey = Base64.getDecoder().decode(encodedKey);
-        SecretKey originalKey = new SecretKeySpec(decodedKey, 0, decodedKey.length, "AES");
-        return originalKey;
+        return new SecretKeySpec(decodedKey, 0, decodedKey.length, "AES");
     }
 
     public static String userFileInput(String message){
@@ -131,19 +131,16 @@ public class Menu {
             System.out.println(message);
             try {
                 filename = keyboard.nextLine();
-                System.out.println("Valid String");
                 // then error checking if it is a usable file name
                 // regex gotten from: https://stackoverflow.com/questions/38100140/regex-for-txt
                 String fileRegex = ".+\\.txt";
                 if (filename.matches(fileRegex)){
-                    System.out.println("Passed the regex");
                     // then error checking again to see if it's a file we have
                     try(BufferedReader br = new BufferedReader(new FileReader(filename))){
-                        System.out.println("File was found");
                         String line;
                         // then error checking again again to make sure the file isn't blank
                         if ((line = br.readLine()) != null){
-                            System.out.println("File was not empty");
+                            System.out.println("File found");
                             correctInputType = true;
                         }
                         else {
