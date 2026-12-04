@@ -32,11 +32,9 @@ public class Menu {
                 case 2:
                     System.out.println("You chose Option 2 - Decrypt File");
                     String decryptFilename = userFileInput("Enter filename: ");
-                    // TODO: enter SecretKey
                     String initialSecretKey = userSecretKeyInput("Enter the Secret Key: ");
                     SecretKey decryptKey = convertStringToSecretKey(initialSecretKey);
                     printDecryption(decryptFilename, decryptKey);
-                    // TODO: decrypt file
                     break;
                 case 3:
                     System.out.println("You chose Option 3 - Exit");
@@ -102,6 +100,7 @@ public class Menu {
                 String ciphertext = encrypt(line, thisKey);
                 System.out.println(ciphertext);
             }
+            System.out.println("File encrypted successfully");
         }
         catch(IOException e){
             System.out.println("Error while reading file");
@@ -204,6 +203,7 @@ public class Menu {
                 String plaintext = decrypt(line, thisKey);
                 System.out.println(plaintext);
             }
+            System.out.println("File decrypted successfully");
         }
         catch(IOException e){
             System.out.println("Error while reading file");
