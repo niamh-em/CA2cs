@@ -18,7 +18,7 @@ public class Menu {
         // shift cipher
         boolean stop = false;
         while(!stop) {
-            int choice = userIntInput("CA Menu \n1. Encrypt File \n2. Decrypt File \n3.Exit \nEnter your choice: ");
+            int choice = userIntInput("CA Menu \n1. Encrypt File \n2. Decrypt File \n3. Exit \nEnter your choice: ");
             // TODO: how to work with the different key and block sizes
             switch(choice){
                 case 1:
@@ -35,7 +35,7 @@ public class Menu {
                     // TODO: enter SecretKey
                     String initialSecretKey = userSecretKeyInput("Enter the Secret Key: ");
                     SecretKey decryptKey = convertStringToSecretKey(initialSecretKey);
-
+                    printDecryption(decryptFilename, decryptKey);
                     // TODO: decrypt file
                     break;
                 case 3:
@@ -194,5 +194,22 @@ public class Menu {
             }
         }
         return words;
+    }
+
+    public static void printDecryption(String filename, SecretKey thisKey){
+        try(BufferedReader br = new BufferedReader(new FileReader(filename))){
+            String line;
+            System.out.println("Plaintext: ");
+            while((line = br.readLine()) != null){
+                String plaintext = decrypt(line, thisKey);
+                System.out.println(plaintext);
+            }
+        }
+        catch(IOException e){
+            System.out.println("Error while reading file");
+        }
+        catch (Exception e) {
+            throw new RuntimeException("Something went wrong: "+ e);
+        }
     }
 }
