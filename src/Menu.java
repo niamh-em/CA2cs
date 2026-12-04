@@ -9,8 +9,6 @@ import java.util.Base64;
 // initial imports gotten from: https://www.w3schools.com/java/java_bufferedreader.asp
 import java.io.BufferedReader;
 import java.io.FileReader;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
 import java.io.IOException;
 
 // secret key for the decrypt file -> G4XnLJGzTNhj2uiPzSQNPg==
@@ -35,6 +33,9 @@ public class Menu {
                     System.out.println("You chose Option 2 - Decrypt File");
                     String decryptFilename = userFileInput("Enter filename: ");
                     // TODO: enter SecretKey
+                    String initialSecretKey = userSecretKeyInput("Enter the Secret Key: ");
+                    SecretKey decryptKey = convertStringToSecretKey(initialSecretKey);
+
                     // TODO: decrypt file
                     break;
                 case 3:
@@ -96,6 +97,7 @@ public class Menu {
         // BufferedReader and FileReader (recommended for bigger files): https://www.w3schools.com/java/java_bufferedreader.asp
         try(BufferedReader br = new BufferedReader(new FileReader(filename))){
             String line;
+            System.out.println("Ciphertext: ");
             while ((line = br.readLine()) != null){
                 String ciphertext = encrypt(line, thisKey);
                 System.out.println(ciphertext);
@@ -160,5 +162,37 @@ public class Menu {
             }
         }
         return filename;
+    }
+
+    public static String userSecretKeyInput(String message){
+        System.out.println(message);
+        boolean correctInputType = false;
+        String words = "";
+        while (!correctInputType){
+            Scanner keyboard = new Scanner(System.in);
+            try {
+                words = keyboard.nextLine();
+                // making sure the secret key is the right length
+                if (words.length() == 24){
+                    // making sure the secret key doesn't contain any spaces
+                    if (words.indexOf(' ') == -1){
+                        correctInputType = true;
+                    }
+                    else {
+                        System.out.println("The Secret Key cannot have any spaces in it, please try again");
+                    }
+                }
+                else if (words.length() > 24){
+                    System.out.println("The Secret Key you entered was too long, please try again");
+                }
+                else {
+                    System.out.println("The Secret Key you entered was too short, please try again");
+                }
+            }
+            catch(Exception e){
+                System.out.println("The option you entered was not valid, please try again");
+            }
+        }
+        return words;
     }
 }
