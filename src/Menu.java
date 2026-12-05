@@ -11,8 +11,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-// secret key for the decrypt file -> G4XnLJGzTNhj2uiPzSQNPg==
-
 public class Menu {
     public static void main (String [] args) throws Exception {
         // shift cipher
